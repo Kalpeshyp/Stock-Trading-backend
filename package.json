@@ -1,4 +1,23 @@
 {
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/Kalpeshyp/Stock-Trading-backend#readme",
+  "bugs": {
+    "url": "https://github.com/Kalpeshyp/Stock-Trading-backend/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kalpeshyp/Stock-Trading-backend.git"
+  },
+  "license": "ISC",
+  "author": "kalpesh patil",
+  "type": "commonjs",
+  "main": "middlewares.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
   "dependencies": {
     "bcrypt": "^6.0.0",
     "body-parser": "^2.2.2",
@@ -7,15 +26,10 @@
     "dotenv": "^17.3.1",
     "express": "^5.2.1",
     "express-session": "^1.19.0",
-    "mongoose": "^9.2.4",
+    "mongoose": "^9.3.1",
+    "nodemon": "^3.1.14",
     "passport": "^0.7.0",
     "passport-local": "^1.0.0",
     "passport-local-mongoose": "^9.0.1"
-  },
-  "scripts": {
-    "start": "nodemon server.js"
-  },
-  "devDependencies": {
-    "nodemon": "^3.1.14"
   }
 }

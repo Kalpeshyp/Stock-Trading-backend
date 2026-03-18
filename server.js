@@ -11,11 +11,13 @@ const session = require("express-session");
 const passport = require("./config/Passport");
 const authRoutes = require("./routes/AuthRoute");
 const connectDB = require("./config/MongoDB");
-const bcrypt = require("bcrypt");
 const User = require("./model/UserModel");
 const isAuth = require("./middlewares");
 
 const flash = require("connect-flash");
+const holdingsRouter = require("./routes/Holdings");
+const positionRoute = require("./routes/PositionRoute");
+const ordersRouter = require("./routes/OrdersRoute");
 
 app.use(cors());
 app.use(bodyParser.json());
@@ -39,29 +41,11 @@ app.use(flash());
 app.use("/auth", authRoutes);
 
 connectDB();
+app.use("/", holdingsRouter);
 
-app.get("/allHoldings", async (req, res) => {
-  let allHoldings = await HoldingsModel.find({});
-  res.json(allHoldings);
-});
+app.use("/",positionRoute);
 
-app.get("/allPositions", async (req, res) => {
-  let allPositions = await PositionsModel.find({});
-  res.json(allPositions);
-});
-
-app.post("/newOrder", async (req, res) => {
-  let newOrder = new OrdersModel({
-    name: req.body.name,
-    qty: req.body.qty,
-    price: req.body.price,
-    mode: req.body.mode,
-  });
-
-  await newOrder.save();
-
-  res.send("Order saved!");
-});
+app.post("/",ordersRouter);
 
 app.listen(PORT, (req, res) => {
   console.log(`app run on port ${PORT}`);
